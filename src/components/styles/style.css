@@ -1,0 +1,90 @@
+/* === Resume Popup (Modal) === */
+.resume-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+.resume-modal-content {
+  position: relative;
+  background: #0b0b0b;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 1000px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 0 35px rgba(255, 98, 98, 0.6), inset 0 0 25px rgba(255, 98, 98, 0.1);
+  border: 1.5px solid rgba(255, 98, 98, 0.3);
+  padding: 25px;
+  animation: slideUp 0.35s ease;
+  color: #fff;
+}
+
+/* Close button */
+.resume-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #ff6262;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.resume-close-btn:hover {
+  transform: scale(1.2);
+  color: #ff8484;
+}
+
+/* Popup animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(25px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Make scrollbar stylish */
+.resume-modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+.resume-modal-content::-webkit-scrollbar-thumb {
+  background: #ff6262;
+  border-radius: 8px;
+}
+.resume-modal-content::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+/* Optional glowing hover effect for the resume button */
+.resume-button {
+  border: 2px solid #ff6262;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: transparent;
+  color: #ff6262;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.resume-button:hover {
+  background: #ff6262;
+  color: #000;
+  box-shadow: 0 0 25px rgba(255, 98, 98, 0.6);
+}

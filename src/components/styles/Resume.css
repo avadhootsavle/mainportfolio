@@ -1,0 +1,421 @@
+/* NEW: Define keyframe animations for the load-in effect */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  --bg-dark: #000000;
+  --bg-card: #000000;
+  --primary: #FF6262;
+  --primary-hover: #c82132;
+  --text-main: #ffffff;
+  --text-dim: #e6e6e6;
+  --text-faded: #ffffff99;
+  --border-faint: #fff2;
+  --font-main: 'Geist', 'Montserrat', Arial, sans-serif;
+  
+  --space-xs: 0.5rem;   /* 8px */
+  --space-sm: 1rem;     /* 16px */
+  --space-md: 1.5rem;   /* 24px */
+  --space-lg: 2rem;     /* 32px */
+  --space-xl: 2.5rem;   /* 40px */
+  
+  /* --- NEW VARIABLES --- */
+  /* A subtle glow color, derived from your primary color */
+  --primary-glow: #ff62622a; 
+  /* A gradient for your headings */
+  --primary-gradient: linear-gradient(135deg, #FF6262, #e04a4a);
+  /* A subtle gradient for the background to make it less flat */
+  --bg-gradient: radial-gradient(circle, #000000 1%, #000000 100%);
+}
+
+.resume-dark {
+  width: 100vw;
+  min-height: 100vh;
+  background: var(--bg-gradient); /* CHANGED: Use a subtle gradient */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-lg) 0;
+  box-sizing: border-box;
+  overflow-x: hidden; /* NEW: Prevent scrollbars from animations */
+  margin-top: 76px;
+}
+@media (max-width: 700px) {
+  .resume-dark {
+    margin-top: 58px;
+  }
+}
+
+.resume-card {
+  max-width: 900px;
+  width: 95vw;
+  background: var(--bg-card);
+  border-radius: 0 0 12px 12px;
+  color: var(--text-main);
+  /* CHANGED: Added a softer shadow and a subtle glow */
+  
+  padding: var(--space-xl) var(--space-lg);
+  font-family: var(--font-main);
+  margin: 0 auto;
+  
+  /* NEW: Add the main fade-in animation to the card */
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.resume-header-left {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  gap: var(--space-md);
+  min-width: 300px;
+}
+
+.resume-header-right {
+  position: relative;
+  min-width: 200px;
+  flex-basis: 200px;
+  flex-grow: 1;
+  text-align: right;
+}
+
+.resume-photo {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--primary), 0 6px 26px 0 #00000066;
+  background: #080808;
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  /* NEW: Add a transition for a smooth hover effect (optional) */
+  transition: transform 0.3s ease;
+}
+/* NEW: Subtle hover effect for the photo */
+.resume-photo:hover {
+  transform: scale(1.05);
+}
+
+.resume-photo-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #080808;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resume-name-block { }
+
+.resume-name {
+  letter-spacing: 0.14em;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1.1;
+  font-weight: 900;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--text-main);
+}
+
+.resume-role {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  color: var(--text-faded);
+  margin-top: var(--space-sm);
+}
+
+.resume-contact-block {
+  text-align: right;
+  font-size: 1rem;
+  color: var(--text-dim);
+  margin-top: 4.5rem;
+  line-height: 1.5;
+}
+
+.resume-hr {
+  border: none;
+  border-top: 2.5px solid var(--border-faint);
+  margin: var(--space-md) 0;
+}
+
+.resume-section-block {
+  margin-bottom: var(--space-md);
+  /* NEW: Add staggered load-in animation to each section */
+  animation: fadeInUp 0.5s ease-out;
+  animation-fill-mode: both; /* Ensures it's invisible before animating */
+}
+/* NEW: Stagger the animations for a "rolling" load effect */
+.resume-section-block:nth-of-type(1) { animation-delay: 0.2s; }
+.resume-section-block:nth-of-type(2) { animation-delay: 0.3s; }
+.resume-section-block:nth-of-type(3) { animation-delay: 0.4s; }
+
+
+.resume-section-title {
+  font-weight: 900;
+  font-size: 1.19rem;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-md);
+  margin-top: var(--space-xs);
+  
+  /* --- NEW: Text Gradient --- */
+  color: var(--primary); /* Fallback for older browsers */
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.resume-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+  gap: var(--space-lg);
+  /* NEW: Add a subtle transition for hover */
+  transition: background 0.2s ease-in-out;
+  border-radius: 8px;
+  padding: var(--space-sm);
+  margin-left: -1rem; /* Offset padding */
+  margin-right: -1rem; /* Offset padding */
+}
+/* NEW: Add a hover effect to the whole job row */
+.resume-row:hover {
+  background: #ffffff09;
+}
+
+.resume-date {
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 100px;
+  color: var(--text-faded);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.resume-job-block {
+  flex: 1;
+}
+
+.resume-job-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  margin-bottom: var(--space-xs);
+  letter-spacing: 0.02em;
+
+  /* --- NEW: Text Gradient --- */
+  color: var(--primary); /* Fallback */
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.resume-job-desc {
+  color: var(--text-main);
+  opacity: 0.93;
+  font-size: 1.01rem;
+  margin-bottom: var(--space-sm);
+  line-height: 1.5;
+}
+
+.resume-job-major {
+  color: var(--text-dim);
+  font-size: 0.97rem;
+  padding-top: var(--space-xs);
+}
+.resume-job-major ul {
+  margin: var(--space-xs) 0 0 1.2em;
+  padding: 0;
+  color: var(--text-main);
+  list-style-position: outside;
+  font-size: 1em;
+  padding-left: 1em;
+}
+.resume-job-major li {
+  margin-bottom: 0.5em;
+}
+
+.resume-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em; /* CHANGED: Tighter gap for the new 'tag' style */
+  padding: 0.8em 0; /* CHANGED */
+  list-style: none; /* CHANGED: We'll make our own "bullets" */
+  font-size: 1.06em;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* --- NEW: Skill Tag Styling --- */
+.resume-skill-list li {
+  background: #2a2a2a;
+  border-radius: 6px;
+  padding: 0.4em 0.8em;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+.resume-skill-list li:hover {
+  transform: scale(1.08) rotate(-2deg); /* NEW: Add a little tilt */
+  background: var(--primary);
+  color: var(--text-main);
+  box-shadow: 0 4px 12px #ff626244;
+}
+/* --- END: Skill Tag Styling --- */
+
+.resume-certificate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.resume-certificate-image {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 10px;
+  border: 1px solid var(--border-faint);
+  box-shadow: 0 10px 28px #00000055;
+}
+
+.resume-certificate-caption {
+  color: var(--text-dim);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.resume-download-btn {
+  display: inline-block;
+  /* margin-bottom: var(--space-sm); */
+  /* background: var(--primary); */
+  color: var(--primary);
+  border: none;
+  border-radius: 24px;
+  padding: 10px 26px;
+  font-size: 1rem;
+  font-weight: 800;
+  /* box-shadow: 0 4px 24px #ff626245; */
+  transition: all 0.2s ease-in-out; /* CHANGED */
+  cursor: pointer;
+  z-index: 2;
+  float: right;
+  text-decoration: none;
+}
+.resume-download-btn:hover,
+.resume-download-btn:focus {
+  /* background: var(--primary-hover); */
+  color: var(--primary-hover);
+  /* box-shadow: 0 6px 24px #ff62626c; */
+  transform: scale(1.03); /* NEW: Button pop */
+  outline: none;
+}
+
+/* --- Media Queries (No changes, but kept for completeness) --- */
+
+@media (max-width: 768px) {
+  .resume-card {
+    width: 98vw;
+    padding: var(--space-lg) var(--space-md);
+  }
+  .resume-row {
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    padding: var(--space-sm); /* Keep padding consistent */
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .resume-row:hover {
+    background: #ffffff09; /* Ensure hover works on mobile tap */
+  }
+  .resume-date {
+    min-width: auto;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .resume-header {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+  .resume-header-right {
+    text-align: left;
+    width: 100%;
+  }
+  .resume-download-btn {
+    float: none;
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+  .resume-contact-block {
+    text-align: left;
+    margin-top: var(--space-lg);
+  }
+  .resume-photo {
+    width: 6rem;
+    height: 6rem;
+  }
+  .resume-name {
+    font-size: clamp(2rem, 6vw, 2.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-dark {
+    padding: 0; /* CHANGED: Let card take full width */
+  }
+  .resume-card {
+    width: 100vw;
+    padding: var(--space-md) var(--space-sm);
+    box-shadow: none;
+    border-radius: 0; /* CHANGED: Full bleed */
+  }
+  .resume-header-left {
+    gap: var(--space-md);
+    align-items: center;
+  }
+  .resume-photo {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .resume-role {
+    font-size: 0.9rem;
+  }
+  .resume-hr {
+    margin: var(--space-md) 0;
+  }
+  .resume-skill-list {
+    gap: 0.5em; /* Tighter gap for skills */
+    font-size: 1rem;
+    padding-left: 0;
+  }
+  .resume-row {
+    padding: var(--space-sm) 0;
+  }
+}

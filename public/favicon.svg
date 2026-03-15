@@ -1,0 +1,40 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield background -->
+  <defs>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f8f8f8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Shield shape -->
+  <path d="M16 1 L3 8 L3 21 C3 25 7 29 16 31 C25 29 29 25 29 21 L29 8 Z" 
+        fill="url(#shieldGradient)" 
+        stroke="#000000" 
+        stroke-width="1"/>
+  
+  <!-- Red inner border -->
+  <path d="M16 2 L4 9 L4 21 C4 24 7 27 16 29 C25 27 28 24 28 21 L28 9 Z" 
+        fill="none" 
+        stroke="#dc2626" 
+        stroke-width="0.8"/>
+  
+  <!-- Central {'T'} symbol -->
+  <g transform="translate(16, 15)">
+    <!-- Opening brace -->
+    <text x="-5" y="3" font-family="monospace" font-size="9" font-weight="bold" fill="#374151">{</text>
+    <!-- Closing brace -->
+    <text x="5" y="3" font-family="monospace" font-size="9" font-weight="bold" fill="#374151">}</text>
+    <!-- T letter -->
+    <text x="-0.5" y="3" font-family="monospace" font-size="9" font-weight="bold" fill="#374151">T</text>
+    <!-- Red quotation marks -->
+    <text x="-7" y="-1" font-family="monospace" font-size="3" fill="#dc2626">'</text>
+    <text x="7" y="-1" font-family="monospace" font-size="3" fill="#dc2626">'</text>
+  </g>
+  
+  <!-- KALKULUS text -->
+  <text x="16" y="25" font-family="Arial, sans-serif" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#000000">KALKULUS</text>
+  
+  <!-- SECURYTAS text -->
+  <text x="16" y="28" font-family="Arial, sans-serif" font-size="3" font-weight="bold" text-anchor="middle" fill="#dc2626">SECURYTAS</text>
+</svg>
