@@ -1,74 +1,31 @@
-# My Portfolio Website - Overview 🚀
+# Avadhoot Savle — Interactive 3D Portfolio
 
-This repository contains the open source version of my 3D portfolio website. Do check it out!
+The current portfolio lives in `site/`. It includes a real Three.js desk with orbit and zoom controls, a computer terminal, interactive trophy, opening notebook, lamp toggle, and animated coffee steam.
 
-## Instructions 🛠️
+## Run locally
 
-I have modified the GSAP club plugins with the trial plugins, but with the trial plugin, you cannot host it⛔️. For Club plugins, check out here: [GSAP Installation](https://gsap.com/docs/v3/Installation/).
+Requires Node.js 18 or newer. The current static portfolio has no installation step; its Three.js modules are included locally.
 
-**Techstack** - React, TypeScript, GSAP, ThreeJS, WebGL, HTML, CSS, JavaScript
+```sh
+npm run dev
+```
 
-### Installation
+Open http://localhost:4173/#desk.
 
-1. Clone the repository to your local machine:
+## Build and deploy
 
-   ```bash
-   git clone <repository-url>
-   cd <repository-directory>
-   ```
+```sh
+npm run build
+```
 
-2. Install the required packages:
+Deploy `dist/` to any static host. The Vercel configuration uses this build command and output directory.
 
-   ```bash
-   npm install
-   ```
+## Edit
 
-3. Install React:
+- `site/index.html`: portfolio content
+- `site/style.css`: visual design
+- `site/app.js`: page interactions
+- `site/desk.js`: 3D models and object interactions
+- `site/vendor/`: pinned Three.js modules and license
 
-   ```bash
-   npm i react
-   ```
-
-4. Install GSAP for React:
-
-   You can choose to install GSAP specifically for React or the general GSAP package:
-
-   For React:
-   ```bash
-   npm i gsap/react
-   ```
-
-   Or the general GSAP package:
-   ```bash
-   npm i gsap
-   ```
-
-5. Run the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-Open your browser and navigate to `http://localhost:3000` to view the website.
-
-## Features
-
-- 3D interactive UI built with ThreeJS and WebGL
-- Smooth animations using GSAP
-- Responsive design for various screen sizes
-
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Commit your changes (`git commit -m 'Add new feature'`).
-4. Push to the branch (`git push origin feature-branch`).
-5. Open a pull request.
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
- 
-
+The previous React source remains in `src/` for reference and is not part of the active build. Earlier portfolio versions also remain in Git history.
