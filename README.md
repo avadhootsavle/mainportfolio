@@ -29,7 +29,7 @@ Deploy `dist/` to any static host. The Vercel configuration uses this build comm
 - `site/space-effects.js`: observatory stars, black hole, and warp effect
 - `site/story.js`: pinned chapter timeline, native-scroll progress, and story/exploration mode
 - `site/hero.js`: interactive opening scene, lensing control, and opt-in audio
-- `site/wins.js`: hackathon records (confirmed finishes: 1st, 2nd, 2nd)
+- `site/wins.js`: hackathon records (confirmed finishes: 1st, 1st, 2nd, 2nd)
 - `site/vendor/`: pinned Three.js modules and license
 
 The previous React source remains in `src/` for reference and is not part of the active build. Earlier portfolio versions also remain in Git history.
