@@ -1,3 +1,4 @@
+import { storyState, onStoryChange } from './story.js';
 import { createSpaceEnvironment } from './space-effects.js';
 import { wins, placeLabel } from './wins.js';
 import * as THREE from 'three';
@@ -20,6 +21,9 @@ const stamp=document.querySelector('.stamp');stamp.firstChild.textContent=`${win
 const score=document.querySelector('.score');score.replaceChildren();score.append(document.createTextNode(String(wins.length).padStart(2,'0').slice(0,-1)));const digit=document.createElement('span');digit.textContent=String(wins.length).slice(-1);score.append(digit);const star=document.createElement('b');star.textContent='✳';score.append(star);
 const winList=document.createElement('div');winList.className='win-collection';
 for(const win of wins){const b=document.createElement('button');b.className=`win-ticket place-${win.place}`;b.dataset.deskAction=`win:${win.id}`;const rank=document.createElement('strong');rank.textContent=placeLabel(win.place);const text=document.createElement('span');text.textContent=win.title;const college=document.createElement('small');college.textContent=win.college||'TEAM HACKATHON WIN';b.append(rank,text,college);winList.append(b);}document.querySelector('.wins-grid').after(winList);
+const storyWinHeading=document.querySelector('[data-story-win-heading]');if(storyWinHeading)storyWinHeading.textContent=wins.length===3?'Three times over.':`${wins.length} wins. Still going.`;
+const storyWinSummary=document.querySelector('[data-story-win-summary]');if(storyWinSummary)storyWinSummary.textContent=`My friends and I turned that energy into ${wins.length} hackathon wins: ${wins.map(w=>placeLabel(w.place)+' place').join(', ')}.`;
+const storyMedals=document.querySelector('.story-medals');if(storyMedals){storyMedals.replaceChildren();wins.forEach(win=>{const row=document.createElement('span'),rank=document.createElement('b');rank.textContent=placeLabel(win.place);row.append(rank,document.createTextNode(win.title));storyMedals.append(row);});}
 const baseReply=window.deskReply;window.deskReply=cmd=>cmd==='wins'?`${wins.length} hackathon wins: ${wins.map(w=>`${w.title} — ${placeLabel(w.place)} place${w.college?' at '+w.college:''}`).join('; ')}.`:baseReply(cmd);
 
 const pc=document.createElement('dialog');pc.className='computer-dialog';pc.setAttribute('aria-labelledby','pc-title');pc.innerHTML=`<button class="close" aria-label="Close computer">×</button><span class="tiny">AVADHOOT'S DESKTOP / TERMINAL</span><h2 id="pc-title">Hello from inside the computer.</h2><div class="screen-output" role="log" aria-live="polite">Welcome, visitor. Type help to explore.\nYour commands also appear on the 3D monitor.</div><form><label for="pc-command">visitor %</label><input id="pc-command" autocomplete="off" spellcheck="false" aria-label="Computer terminal command" placeholder="try: whoami"><button>Run</button></form><div class="quick-commands"><button data-pc="whoami">whoami</button><button data-pc="skills">skills</button><button data-pc="wins">wins</button><button data-pc="help">help</button></div>`;document.body.append(pc);
@@ -30,10 +34,10 @@ pc.querySelector('.close').onclick=()=>pc.close();pc.querySelector('form').onsub
 document.querySelectorAll('[data-desk-action]').forEach(b=>b.onclick=()=>activate(b.dataset.deskAction));
 try{init();}catch(error){console.error('Desk initialization failed:',error);stage.replaceChildren();const box=document.createElement('div');box.className='scene-fallback';box.innerHTML='<h3>The 3D view could not start.</h3><p>This browser may not support WebGL. You can still open the computer, trophy and notebook using the buttons below.</p><button>Retry 3D view</button>';box.querySelector('button').onclick=()=>location.reload();stage.append(box);status.textContent='3D unavailable — object details are still accessible';document.querySelectorAll('.desk-toolbar button,[data-desk-action="lamp"],[data-desk-action="coffee"]').forEach(b=>b.disabled=true);}
 function init(){
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;stage.replaceChildren(renderer.domElement);renderer.domElement.setAttribute('aria-label','3D desktop with computer, trophy, notebook, lamp and coffee');
- const scene=new THREE.Scene();scene.background=new THREE.Color('#03070c');const space=createSpaceEnvironment(scene);const camera=new THREE.PerspectiveCamera(38,1,.1,300);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.2,0);controls.enableDamping=true;controls.dampingFactor=.09;controls.enablePan=false;controls.minDistance=5;controls.maxDistance=90;controls.minPolarAngle=.18;controls.maxPolarAngle=Math.PI/2-.06;controls.autoRotateSpeed=.7;controls.zoomSpeed=.7;controls.rotateSpeed=.7;
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;stage.replaceChildren(renderer.domElement);renderer.domElement.setAttribute('aria-label','3D desktop with computer, trophy, notebook, lamp and coffee');
+ const scene=new THREE.Scene();scene.background=new THREE.Color('#03070c');const space=createSpaceEnvironment(scene);const camera=new THREE.PerspectiveCamera(38,1,.1,300);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.2,0);controls.enableDamping=true;controls.dampingFactor=.09;controls.enablePan=false;controls.minDistance=2.5;controls.maxDistance=90;controls.minPolarAngle=.18;controls.maxPolarAngle=Math.PI/2-.06;controls.autoRotateSpeed=.7;controls.zoomSpeed=.7;controls.rotateSpeed=.7;
  const pmrem=new THREE.PMREMGenerator(renderer),room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.04).texture;scene.environmentIntensity=.62;room.dispose();pmrem.dispose();
- scene.add(new THREE.HemisphereLight(0x9fcfff,0x090d17,1.45));const sun=new THREE.DirectionalLight(0xffddaf,3.4);sun.position.set(-4,9,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:25});sun.shadow.normalBias=.025;sun.shadow.bias=-.0001;sun.shadow.radius=4;scene.add(sun);
+ scene.add(new THREE.HemisphereLight(0x9fcfff,0x090d17,1.45));const sun=new THREE.DirectionalLight(0xffddaf,3.4);sun.position.set(-4,9,5);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<700?1024:2048,innerWidth<700?1024:2048);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:25});sun.shadow.normalBias=.025;sun.shadow.bias=-.0001;sun.shadow.radius=4;scene.add(sun);
  const mats={cream:mat('#485665',.33,.55),orange:mat('#ef9f47',.3,.4),blue:mat('#2b5e7b',.3,.55),dark:mat('#080f18'),white:mat('#a9b7be',.45,.2),green:mat('#4c8068'),silver:mat('#cbd6e2',.2,.95),paper:mat('#b8c6c9'),gold:mat('#dca947',.2,.85)};
  const amber=new THREE.MeshStandardMaterial({color:'#f1a84b',emissive:'#ff9c2a',emissiveIntensity:2,roughness:.35});
  const cyan=new THREE.MeshStandardMaterial({color:'#70d8ff',emissive:'#22b9ff',emissiveIntensity:1.7,roughness:.35});
@@ -104,6 +108,7 @@ function init(){
  const steam=[];for(let i=0;i<3;i++){const s=sphere(.035,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.4,depthWrite:false}),mug,-.1+i*.09,.55+i*.12,0);s.scale.set(1,2.5,1);steam.push(s);}
  const plant=group(null,1.65,.23,-.65);cyl(.29,.23,.46,mats.cream,plant,0,.23,0);cyl(.25,.25,.02,mat('#463629'),plant,0,.46,0);for(let i=0;i<9;i++){const a=i*2.4,leaf=sphere(.18,mats.green,plant,Math.sin(a)*.2,.65+(i%3)*.09,Math.cos(a)*.2);leaf.scale.set(.55,1.75,.75);leaf.rotation.z=Math.sin(a)*.6;leaf.rotation.x=Math.cos(a)*.6;}
  const disk=group(null,-4.7,.27,1.55);disk.rotation.y=-.24;box(.55,.07,.55,mats.orange,disk);box(.3,.01,.2,mats.silver,disk,0,.04,-.14,.015);
+ let storyProgress=storyState.progress,storyMode=storyState.mode,lastStoryChapter=-1;
  let lampOn=true,steaming=true,noteOpen=false,hovered=null,auto=false,frame=0,visible=true,lastTime=0,coolMode=false,cameraFlight=null,warpStart=0;
  const labels={code:'Computer · open terminal',wins:'Trophy · three hackathon wins',security:'Notebook · open cybersecurity notes',lamp:'Lamp · toggle light',coffee:'Coffee · toggle steam'};
  for(const win of wins)labels[`win:${win.id}`]=`${placeLabel(win.place)} place · ${win.title}`;
@@ -142,17 +147,50 @@ function init(){
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)requestRender();},{rootMargin:'100px'}).observe(stage);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestRender();});
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();setStatus('3D graphics paused. Reload the page to restore the view.');});
  function requestRender(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(render);}
+ // The camera follows the scroll position, rather than a timed animation.
+ // This makes reverse scrolling retrace the exact same journey.
+ const storyPoses=[
+  {position:[1.35,2.65,6.8],target:[0,1.55,-.15]},
+  {position:[8,6.7,10.5],target:[-.4,.7,-.2]},
+  {position:[-3.15,2.65,4.7],target:[-3.3,1.15,-.65]},
+  {position:[-2.9,4.45,4.1],target:[-3.45,.65,1.05]},
+  {position:[2.8,6.2,16],target:[-.6,1.45,-1]},
+ ];
+ const storyPosition=new THREE.Vector3(),storyTarget=new THREE.Vector3(),nextPosition=new THREE.Vector3(),nextTarget=new THREE.Vector3();
+ const storyScreens=[['HELLO, WORLD','', '> what if I built it?','A love of coding.','One idea at a time.'],['FROM FRONT TO BACK','', '> connect the layers','Interface + logic','Full-stack development'],['BETTER TOGETHER','', `> ${wins.length} hackathon wins`,...wins.map(w=>`${placeLabel(w.place)} place / ${w.title}`)],['QUESTION EVERYTHING','', '> how could it break?','Ethical hacking course','Advanced cybersecurity'],['THE NEXT CHAPTER','', '> keep exploring','Still coding. Still learning.','What should we build next?']];
+ function updateStoryCamera(dt){
+  storyProgress=reduce.matches?storyState.progress:THREE.MathUtils.lerp(storyProgress,storyState.progress,1-Math.exp(-dt*13));
+  const phase=Math.min(4,Math.floor(storyProgress*5)),local=Math.min(1,storyProgress*5-phase);
+  const mix=reduce.matches?0:THREE.MathUtils.smoothstep(local,.58,1);
+  const current=storyPoses[phase],next=storyPoses[Math.min(4,phase+1)];
+  storyPosition.fromArray(current.position);storyTarget.fromArray(current.target);nextPosition.fromArray(next.position);nextTarget.fromArray(next.target);
+  storyPosition.lerp(nextPosition,mix);storyTarget.lerp(nextTarget,mix);
+  // A small scroll-linked orbit makes the held views feel dimensional.
+  const offset=storyPosition.sub(storyTarget);if(!reduce.matches)offset.applyAxisAngle(new THREE.Vector3(0,1,0),Math.sin(local*Math.PI)*.08);
+  const fit=THREE.MathUtils.clamp(1/Math.max(.55,camera.aspect),1,1.65);offset.multiplyScalar(fit);
+  camera.position.copy(storyTarget).add(offset);controls.target.copy(storyTarget);camera.lookAt(storyTarget);
+  if(lastStoryChapter!==phase){lastStoryChapter=phase;screenLines=storyScreens[phase];drawScreen();stage.dataset.storyChapter=String(phase);}
+  stage.dataset.storyProgress=storyProgress.toFixed(3);
+ }
+ onStoryChange(state=>{
+  const changed=storyMode!==state.mode;storyMode=state.mode;
+  controls.enabled=storyMode==='explore';controls.enableZoom=storyMode==='explore';controls.enableRotate=storyMode==='explore';
+  if(storyMode==='story'){cameraFlight=null;auto=false;controls.autoRotate=false;syncAuto();}
+  else if(changed){controls.enableDamping=false;controls.update();controls.enableDamping=true;setStatus('Free exploration. Drag to orbit and scroll to zoom. Resume story at any time.');}
+  requestRender();
+ });
  function render(time){
   frame=0;const dt=Math.min((time-lastTime)/1000,.05);lastTime=time;
-  if(cameraFlight){const t=Math.min((time-cameraFlight.start)/1400,1),ease=t*t*(3-2*t);camera.position.lerpVectors(cameraFlight.from,cameraFlight.to,ease);controls.target.lerpVectors(cameraFlight.fromTarget,cameraFlight.toTarget,ease);if(t===1){cameraFlight=null;controls.enabled=true;}}
-  controls.update(dt);
+  if(storyMode==='story'){updateStoryCamera(dt);}
+  if(storyMode==='explore'&&cameraFlight){const t=Math.min((time-cameraFlight.start)/1400,1),ease=t*t*(3-2*t);camera.position.lerpVectors(cameraFlight.from,cameraFlight.to,ease);controls.target.lerpVectors(cameraFlight.fromTarget,cameraFlight.toTarget,ease);if(t===1){cameraFlight=null;controls.enabled=true;}}
+  if(storyMode==='explore')controls.update(dt);
   let warp=0;if(warpStart){const progress=(time-warpStart)/2600;if(progress>=1){warpStart=0;stage.classList.remove('warping');setStatus('Warp complete. Welcome back to the observatory.');}else warp=Math.pow(Math.sin(progress*Math.PI),2);camera.fov=38+warp*17;camera.updateProjectionMatrix();}
   space.update(time,camera,warp,reduce.matches);
-  const target=noteOpen?-2.35:0;hinge.rotation.z=reduce.matches?target:THREE.MathUtils.lerp(hinge.rotation.z,target,.12);
+  const target=(storyMode==='story'?storyState.chapter===3:noteOpen)?2.35:0;hinge.rotation.z=reduce.matches?target:THREE.MathUtils.lerp(hinge.rotation.z,target,.12);
   for(const entry of trophies.values())entry.object.rotation.y=reduce.matches?entry.turn:THREE.MathUtils.lerp(entry.object.rotation.y,entry.turn,.08);
   steam.forEach((s,i)=>{s.visible=steaming&&!reduce.matches;s.position.y=.48+((time*.00015+i*.22)%.65);s.position.x=Math.sin(time*.001+i)*.06;s.material.opacity=.32*(1-(s.position.y-.48)/.65);});
   renderer.render(scene,camera);renderer.domElement.dataset.camera=camera.position.toArray().map(n=>n.toFixed(2)).join(',');
-  if(visible&&!document.hidden&&(auto||!reduce.matches||cameraFlight||warpStart||Math.abs(hinge.rotation.z-target)>.001))requestRender();
+  if(visible&&!document.hidden&&(auto||!reduce.matches||cameraFlight||warpStart||Math.abs(storyProgress-storyState.progress)>.0001||Math.abs(hinge.rotation.z-target)>.001))requestRender();
  }
- resize();home();drawScreen();status.textContent='Observatory online. Explore the desk, trophies, and event horizon.';stage.dataset.ready='true';
+ resize();if(storyMode==='explore')home();else updateStoryCamera(1);drawScreen();status.textContent='Scroll to follow my story. Choose Explore freely for manual controls.';stage.dataset.ready='true';
 }
